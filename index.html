@@ -8,7 +8,7 @@
 
 <!-- ═══════════════════════════════════════════════════════════════
      ✏️  TOUT CE QUE TU PEUX MODIFIER EST DANS LE BLOC <script> CI-DESSOUS
-     (tout en haut : SITE, CATEGORIES, PRODUCTS)
+     (tout en haut : SITE, CATEGORIES, PRODUCTS, HOW_TO_BUY_STEPS)
      ═══════════════════════════════════════════════════════════════ -->
 
 <style>
@@ -37,8 +37,8 @@ a{color:inherit;text-decoration:none}
 .hero{background:#0d0d0d;padding:36px max(16px,env(safe-area-inset-left,0px)) 28px;text-align:center;border-bottom:1px solid var(--border)}
 .hero h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800;color:var(--accent);line-height:1.2;text-wrap:balance}
 
-/* HOW TO BUY */
-.htb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;writing-mode:vertical-rl;padding:14px 8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:6px 0 0 6px;z-index:50}
+/* HOW TO BUY tab */
+.htb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;writing-mode:vertical-rl;padding:14px 8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:6px 0 0 6px;z-index:50;border:none;cursor:pointer;font-family:inherit}
 
 /* FILTRES */
 .filter-box{background:var(--surface2);border-radius:16px;margin:20px max(16px,env(safe-area-inset-left,0px));padding:16px}
@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}
 .card-price{font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
 .card-cat{font-size:.75rem;color:var(--fg2);margin-bottom:8px}
 .card-note{font-size:.78rem;font-style:italic;color:var(--fg2);border-left:3px solid var(--border);padding-left:8px}
-.card:hover .empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:40px 0;font-size:.9rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:40px 0;font-size:.9rem}
 /* BOUTON QC */
 .qc-btn{margin:0 12px 14px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:inherit;font-size:.82rem;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:all .15s}
 .qc-btn:hover{background:var(--accent);color:#fff}
@@ -80,10 +80,20 @@ a{color:inherit;text-decoration:none}
 .qc-modal[hidden]{display:none}
 .qc-box{background:var(--surface);width:100%;max-width:700px;max-height:90vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .qc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:800}
-.qc-close{background:var(--surface2);border:none;color:var(--fg);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
+.qc-close{background:var(--surface2);border:none;color:var(--fg);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;flex-shrink:0}
 .qc-grid{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qc-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff;display:block}
 .qc-empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:30px 0;font-size:.9rem}
+
+/* GUIDE "HOW TO BUY" (même modale, contenu texte) */
+.htb-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.htb-step{background:var(--surface2);border-radius:14px;padding:16px;display:flex;gap:14px}
+.htb-num{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.htb-step h3{font-size:.95rem;margin-bottom:6px}
+.htb-step p{font-size:.85rem;line-height:1.5;color:var(--fg2)}
+.htb-step p a{color:var(--accent);font-weight:700;text-decoration:underline}
+.htb-step img{width:100%;border-radius:10px;margin-top:10px;display:block}
+.htb-tip{font-size:.78rem;font-style:italic;color:var(--fg2);border-left:3px solid var(--accent);padding-left:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -96,15 +106,15 @@ a{color:inherit;text-decoration:none}
   <h1 id="siteTitle"></h1>
 </section>
 
-<a href="#" class="htb-tab" id="htb" target="_blank" rel="noopener">HOW TO BUY</a>
+<button class="htb-tab" id="htb" type="button">COMMENT ACHETER</button>
 
 <div class="filter-box">
-  <input class="search-input" type="text" id="searchInput" placeholder="Search MatizJ reps, brands, categories... (e.g. Nike, Shoes)">
+  <input class="search-input" type="text" id="searchInput" placeholder="Recherche MatizJ par article, marque, catégorie... (ex. Nike, Chaussures)">
   <div class="cats" id="cats"></div>
   <div class="sort-row">
-    <button class="sort-pill active" data-sort="default">Trending</button>
-    <button class="sort-pill" data-sort="price-desc">Price ↑</button>
-    <button class="sort-pill" data-sort="price-asc">Price ↓</button>
+    <button class="sort-pill active" data-sort="default">Tendance</button>
+    <button class="sort-pill" data-sort="price-desc">Prix ↑</button>
+    <button class="sort-pill" data-sort="price-asc">Prix ↓</button>
     <button class="sort-pill" data-sort="az">A → Z</button>
   </div>
 </div>
@@ -113,10 +123,19 @@ a{color:inherit;text-decoration:none}
   <div class="product-grid" id="productGrid"></div>
 </div>
 
+<!-- Modale QC -->
 <div class="qc-modal" id="qcModal" hidden>
   <div class="qc-box">
     <div class="qc-head"><span id="qcTitle"></span><button class="qc-close" id="qcClose" aria-label="Fermer">✕</button></div>
     <div class="qc-grid" id="qcGrid"></div>
+  </div>
+</div>
+
+<!-- Modale "Comment acheter" -->
+<div class="qc-modal" id="htbModal" hidden>
+  <div class="qc-box">
+    <div class="qc-head"><span>Comment commander</span><button class="qc-close" id="htbClose" aria-label="Fermer">✕</button></div>
+    <div class="htb-body" id="htbBody"></div>
   </div>
 </div>
 
@@ -125,10 +144,10 @@ a{color:inherit;text-decoration:none}
    1) RÉGLAGES DU SITE  — modifie les textes ici
    ════════════════════════════════════════════════════════════════ */
 const SITE = {
-  title: "MatizJ Spreadsheet — Best Reps & QC Database",
+  title: "MatizJ Spreadsheet — Les meilleures reps & base QC",
   currency: "€",            // "€", "$", etc.
   currencyBefore: false,    // false → "14 €"   |   true → "$14"
-  howToBuyUrl: "https://example.com",   // lien du bouton rouge "HOW TO BUY" sur le côté
+  bbdBuyInviteUrl: "https://example.com", // lien d'invitation BBDBuy (étape 1 du guide)
 
   // Liens du menu (les 3 barres en haut à droite) — ajoute / supprime des lignes
   links: [
@@ -141,15 +160,60 @@ const SITE = {
    2) CATÉGORIES  — "id" = ce que tu écris dans "cat" des produits
    ════════════════════════════════════════════════════════════════ */
 const CATEGORIES = [
-  { id: "all",         label: "All Products", icon: "" },
-  { id: "shoes",       label: "Shoes",        icon: "👟" },
-  { id: "clothes",     label: "Clothes",      icon: "👕" },
-  { id: "accessories", label: "Accessories",  icon: "⌚️" },
-  { id: "jacket",      label: "Jacket",       icon: "🧥" }
+  { id: "all",         label: "Tous les produits", icon: "" },
+  { id: "shoes",       label: "Chaussures",        icon: "👟" },
+  { id: "clothes",     label: "Vêtements",         icon: "👕" },
+  { id: "accessories", label: "Accessoires",       icon: "⌚️" },
+  { id: "jacket",      label: "Vestes",            icon: "🧥" }
 ];
 
 /* ════════════════════════════════════════════════════════════════
-   3) PRODUITS  — copie/colle un bloc { ... }, modifie, et c'est tout !
+   3) GUIDE "COMMENT ACHETER"  — ce qui s'affiche quand on clique
+   sur le bouton rouge sur le côté. Modifie le texte ou l'image
+   (image: lien direct vers une capture d'écran, ou laisse vide).
+   ════════════════════════════════════════════════════════════════ */
+const HOW_TO_BUY_STEPS = [
+  {
+    title: "Inscris-toi sur BBDBuy",
+    text: `Crée un compte avec notre <a href="${SITE.bbdBuyInviteUrl}" target="_blank" rel="noopener">lien d'invitation officiel</a> pour profiter de 200$ de coupons de bienvenue. Vérifie ton email et c'est prêt à acheter.`,
+    tip: "Réservé aux nouveaux comptes — les coupons sont crédités automatiquement au premier dépôt. Garde-les pour la livraison ou les grosses commandes.",
+    // colle ici un ou plusieurs liens d'image (postimg etc.), un par ligne, entre les ` `
+    images: `
+`
+  },
+  {
+    title: "Trouve un produit & ouvre-le sur BBDBuy",
+    text: `Parcours le catalogue MatizJ, clique sur l'image ou le nom d'un article pour l'ouvrir sur BBDBuy. Choisis la taille, la quantité, ajoute une remarque si besoin, puis clique sur <b>Add To Cart</b>.`,
+    tip: "Vérifie le code Yupoo, le tableau des tailles et le stock avant d'ajouter. La case remarque est ta ligne directe avec le vendeur.",
+    images: `
+`
+  },
+  {
+    title: "Vérifie ton panier, confirme & paye",
+    text: `Ouvre ton panier, clique sur <b>Check-Out</b>, applique tes coupons BBDBuy sur la page de confirmation, puis <b>Submit</b>. Paye avec ton solde, PayPal ou Western Union pour valider la commande.`,
+    tip: "Recharge ton solde en premier — c'est le paiement le plus rapide et ça évite les frais de traitement par commande.",
+    // cette étape couvre 3 écrans (panier → confirmation → moyens de paiement) : colle les 3 liens d'un coup
+    images: `
+`
+  },
+  {
+    title: "Valide les photos QC",
+    text: `Une fois l'article arrivé à l'entrepôt BBDBuy, le statut passe à <b>« QC Completed, Ready To Ship »</b>. Clique sur <b>QC</b> pour inspecter les photos — approuve, demande d'autres angles, ou demande un remboursement.`,
+    tip: "Ne bâcle pas cette étape. Vérifie les coutures, les logos et les proportions. Un refus ici ne coûte que les frais vendeur.",
+    images: `
+`
+  },
+  {
+    title: "Soumets le colis & reçois-le chez toi",
+    text: `Ajoute une adresse de livraison, sélectionne les articles à envoyer, choisis les options (retrait de la boîte, sac sous vide, etc.), puis clique <b>Submit Parcel</b>. Après paiement du transport, suis ton colis directement sur BBDSpread.`,
+    tip: "Regroupe plusieurs commandes dans un seul colis pour économiser sur la livraison — c'est souvent le plus gros poste de coût.",
+    images: `
+`
+  }
+];
+
+/* ════════════════════════════════════════════════════════════════
+   4) PRODUITS  — copie/colle un bloc { ... }, modifie, et c'est tout !
    ────────────────────────────────────────────────────────────────
    name  : nom affiché
    price : prix (nombre, ex: 14 ou 12.5)
@@ -173,65 +237,65 @@ const PRODUCTS = [
     name: "bonnet LV",
     price: "4.89€",
     cat: "accessories",
-    image: "https://i.postimg.cc/qBjg6dHn/IMG-6941.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7234458934?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/qBjg6dHn/IMG-6941.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7234458934?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/TPrThTyc/IMG-6960.jpg
 https://i.postimg.cc/KzxxMCLp/IMG-6961.jpg
 https://i.postimg.cc/HxddyF5P/IMG-6962.jpg
 https://i.postimg.cc/d1wwygd4/IMG-6963.jpg
 https://i.postimg.cc/ydssZ29j/IMG-6964.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 2 ──
   {
     name: "pull gris (simple)",
     price: "11.45€",
     cat: "clothes",
-    image: "https://i.postimg.cc/wBQ9Kh67/IMG-6888.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/847633328328?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/wBQ9Kh67/IMG-6888.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/847633328328?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/44rZvKz3/IMG-6966.jpg
 https://i.postimg.cc/bYK80GQr/IMG-6967.jpg
 https://i.postimg.cc/SQwqLXWj/IMG-6968.jpg
 https://i.postimg.cc/3rP7jygR/IMG-6969.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 3 ──
   {
     name: "zip gris (simple)",
     price: "11.91€",
     cat: "clothes",
-    image: "https://i.postimg.cc/vmhw2bz9/IMG-6886.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/837741351136?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/vmhw2bz9/IMG-6886.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/837741351136?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/0jGtJHY4/IMG-6971.jpg
 https://i.postimg.cc/v852jDJZ/IMG-6972.jpg
 https://i.postimg.cc/RCwp8qk0/IMG-6973.jpg
 https://i.postimg.cc/NGRCVL3M/IMG-6974.webp
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 4 ──
   {
     name: "t-shirt simple",
     price: "5.34€",
     cat: "clothes",
-    image: "https://i.postimg.cc/pT9xm3f5/IMG-6891.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/1047051690002?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/pT9xm3f5/IMG-6891.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/1047051690002?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/L6Ct0p85/IMG-6975.jpg
 https://i.postimg.cc/Qx4Qn3dK/IMG-6976.jpg
 https://i.postimg.cc/WbWGfv1F/IMG-6977.jpg
 https://i.postimg.cc/sD6Y0rgZ/IMG-6978.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 5 ──
   {
     name: "jean galery dept",
     price: "19.85€",
     cat: "clothes",
-    image: "https://i.postimg.cc/g07bb4CG/1794940572416.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/836982411657?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/g07bb4CG/1794940572416.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/836982411657?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/FKs7tfCk/IMG-6979.jpg
 https://i.postimg.cc/bvNsXGVZ/IMG-6980.jpg
@@ -239,211 +303,211 @@ https://i.postimg.cc/mr2txcpH/IMG-6981.jpg
 https://i.postimg.cc/HLsVGJv5/IMG-6982.jpg
 https://i.postimg.cc/FKW1h9wK/IMG-6983.jpg
 https://i.postimg.cc/mrXhTbK7/IMG-6984.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 6 ──
   {
     name: "pull enssentials",
     price: "12.98€",
     cat: "clothes",
-    image: "https://i.postimg.cc/KvfVyJLZ/IMG-6897.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/803133867151?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/KvfVyJLZ/IMG-6897.webp",
+    link: "https://link.bbdbuy.com/goods/1688/803133867151?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/q7S0mg9S/IMG-6985.jpg
 https://i.postimg.cc/JhvmTtfM/IMG-6986.jpg
 https://i.postimg.cc/mrJRdhvG/IMG-6987.jpg
 https://i.postimg.cc/Bvkshtrs/IMG-6988.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 7 ──
   {
     name: "pant essentials",
     price: "11.91€",
     cat: "clothes",
-    image: "https://i.postimg.cc/nhMdfZpT/IMG-6901.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/930794750829?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/nhMdfZpT/IMG-6901.webp",
+    link: "https://link.bbdbuy.com/goods/1688/930794750829?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/3JRSw9yn/IMG-6989.jpg
 https://i.postimg.cc/qM5m6nnw/IMG-6990.jpg
 https://i.postimg.cc/28KHLvvw/IMG-6991.jpg
 https://i.postimg.cc/gkTMLRR4/IMG-6992.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 8 ──
   {
     name: "coup-vent moncler",
     price: "19.69€",
     cat: "jacket",
-    image: "https://i.postimg.cc/rsQ97ZHJ/IMG-6904.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/768691640137?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/rsQ97ZHJ/IMG-6904.webp",
+    link: "https://link.bbdbuy.com/goods/1688/768691640137?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/9XNPL2Mt/IMG-6993.webp
 https://i.postimg.cc/FFnbTvRG/IMG-6994.webp
 https://i.postimg.cc/qBZc1rRj/IMG-6995.webp
 https://i.postimg.cc/8kndZG5Z/IMG-6996.webp
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 9 ──
   {
     name: "cardigan C.P Company",
     price: "29.01€",
     cat: "jacket",
-    image: "https://i.postimg.cc/nzxYrtb5/1794941257088.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/1067352573658?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/nzxYrtb5/1794941257088.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/1067352573658?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/mDP3sppD/IMG-7002.webp
 https://i.postimg.cc/wv15p44t/IMG-7003.webp
 https://i.postimg.cc/50X5VKK6/IMG-7004.webp
 https://i.postimg.cc/Jns3LYYs/IMG-7005.webp
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 10 ──
   {
     name: "logo BMW",
     price: "12.98€",
     cat: "accessories",
-    image: "https://i.postimg.cc/DyRGmK1Q/1794941338075.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/803719892434?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/DyRGmK1Q/1794941338075.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/803719892434?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/3R0G64WY/IMG-7006.jpg
 https://i.postimg.cc/W3qZKFts/IMG-7007.jpg
 https://i.postimg.cc/nz9m5jMF/IMG-7008.jpg
 https://i.postimg.cc/yd3R5gWV/IMG-7009.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 11 ──
   {
     name: "coup-vent under Armor",
     price: "15.57€",
     cat: "jacket",
-    image: "https://i.postimg.cc/2jMy773B/IMG-6920.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7120607337?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/2jMy773B/IMG-6920.jpg",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7120607337?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/SR7nFW46/IMG-7010.jpg
 https://i.postimg.cc/J7bDkWk6/IMG-7011.jpg
 https://i.postimg.cc/v8WgVdV0/IMG-7012.jpg
 https://i.postimg.cc/pVDhFtFc/IMG-7013.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 12 ──
   {
     name: "montre AD x Swatch",
     price: "14.96€",
     cat: "accessories",
-    image: "https://i.postimg.cc/YCkWQzyg/IMG-6921.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/1061933312543?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/YCkWQzyg/IMG-6921.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/1061933312543?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/VvRkHm9X/IMG-7014.webp
 https://i.postimg.cc/Hn2kPd0y/IMG-7015.webp
 https://i.postimg.cc/MHDprq0V/IMG-7016.webp
 https://i.postimg.cc/MHDprq0y/IMG-7017.webp
 https://i.postimg.cc/0jfyHPGj/IMG-7018.webp
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 13 ──
   {
     name: "Doudoune C.P Company",
     price: "43.36€",
     cat: "jacket",
-    image: "https://i.postimg.cc/J0Nhh98B/IMG-6574.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7563953986?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/J0Nhh98B/IMG-6574.jpg",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7563953986?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/52ZbgXcw/IMG-7019.jpg
 https://i.postimg.cc/t4Lpks0t/IMG-7020.jpg
 https://i.postimg.cc/RZj4dWr1/IMG-7021.jpg
 https://i.postimg.cc/7Zpw95v3/IMG-7022.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 14 ──
   {
     name: "Doudoune Crofton",
     price: "50.38€",
     cat: "jacket",
-    image: "https://i.postimg.cc/mDMLd0PH/1794947937375.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/997094925830?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/mDMLd0PH/1794947937375.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/997094925830?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/rmjBBmbz/IMG-7023.jpg
 https://i.postimg.cc/xC5wwC7T/IMG-7024.jpg
 https://i.postimg.cc/bJg77JMr/IMG-7025.jpg
 https://i.postimg.cc/HxzqqxKx/IMG-7026.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 15 ──
   {
     name: "pull lacoste ",
     price: "15.11€",
     cat: "clothes",
-    image: "https://i.postimg.cc/nhPnnH7D/IMG-6925.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7292235515?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/nhPnnH7D/IMG-6925.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7292235515?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/FRT6P6dL/IMG-7027.jpg
 https://i.postimg.cc/kGDpLyKB/IMG-7028.jpg
 https://i.postimg.cc/5yjRDmLX/IMG-7029.jpg
 https://i.postimg.cc/HnjhFtX8/IMG-7030.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 16 ──
   {
     name: "pull nike tech (sans capuche)",
     price: "10.69€",
     cat: "clothes",
-    image: "https://i.postimg.cc/dtJKTZQG/IMG-6956.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/788825292220?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/dtJKTZQG/IMG-6956.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/788825292220?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/GpQg2fj7/IMG-7031.jpg
 https://i.postimg.cc/Pq4Vx7M9/IMG-7032.jpg
 https://i.postimg.cc/hGrZjY0Y/IMG-7033.jpg
 https://i.postimg.cc/Bvg76zCy/IMG-7034.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 17 ──
   {
     name: "casque appel",
     price: "42.75",
     cat: "accessories",
-    image: "https://i.postimg.cc/xCyrNYkq/IMG-6927.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7651097190?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/xCyrNYkq/IMG-6927.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7651097190?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/D0bcqp1C/IMG-7035.jpg
 https://i.postimg.cc/prnBDcK3/IMG-7036.jpg
 https://i.postimg.cc/nrQ1vSqg/IMG-7037.jpg
 https://i.postimg.cc/7hTNgtSp/IMG-7038.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 18 ──
   {
     name: "veste nike tech ",
     price: "14.50€",
     cat: "clothes",
-    image: "https://i.postimg.cc/VvGVXNzX/IMG-6928.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/932279885646?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/VvGVXNzX/IMG-6928.webp",
+    link: "https://link.bbdbuy.com/goods/1688/932279885646?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/6pBmXwrR/IMG-7042.webp
 https://i.postimg.cc/t4DmRfkF/IMG-7043.webp
 https://i.postimg.cc/7ZXQPc9g/IMG-7044.webp
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 19 ──
   {
     name: "appel watch",
     price: "24.43€",
     cat: "accessories",
-    image: "https://i.postimg.cc/zfC207qk/IMG-6929.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/6782347054?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/zfC207qk/IMG-6929.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/6782347054?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/Qdnkyr0Z/IMG-7045.jpg
 https://i.postimg.cc/nhwYPt0Z/IMG-7046.jpg
 https://i.postimg.cc/8znB0VtN/IMG-7047.jpg
 https://i.postimg.cc/kghFpdf7/IMG-7048.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 20 ──
   {
     name: "prada cup",
     price: "22.75€",
     cat: "shoes",
-    image: "https://i.postimg.cc/VsGGGdcf/IMG-6930.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/972010435803?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/VsGGGdcf/IMG-6930.webp",
+    link: "https://link.bbdbuy.com/goods/1688/972010435803?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/Hkf8MW6g/IMG-7053.jpg
 https://i.postimg.cc/8zqfvkZG/IMG-7054.jpg
@@ -452,164 +516,164 @@ https://i.postimg.cc/T3Z5b2tR/IMG-7056.jpg
 https://i.postimg.cc/T3Z5b2tp/IMG-7057.jpg
 https://i.postimg.cc/NjW2XGdF/IMG-7058.jpg
 https://i.postimg.cc/dVzZCQ5V/IMG-7059.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 21 ──
   {
     name: "tn",
     price: "18.32",
     cat: "shoes",
-    image: "https://i.postimg.cc/bJYgLjCQ/IMG-6931.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7621063082?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/bJYgLjCQ/IMG-6931.jpg",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7621063082?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/8CRcrRFn/IMG-6853.jpg
 https://i.postimg.cc/JhN0BNyS/IMG-6854.jpg
 https://i.postimg.cc/YS60m64s/IMG-6855.jpg
 https://i.postimg.cc/vmrT6r1k/IMG-6856.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 22 ──
   {
     name: "Dior b30",
     price: "18.32€",
     cat: "shoes",
-    image: "https://i.postimg.cc/CKSsLgVm/IMG-6932.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7812516403?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/CKSsLgVm/IMG-6932.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7812516403?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/Lsp6RJyv/IMG-7064.jpg
 https://i.postimg.cc/HL9WLTKX/IMG-7065.jpg
 https://i.postimg.cc/XvkNvnhF/IMG-7066.jpg
 https://i.postimg.cc/HL9WLTKM/IMG-7067.jpg
 https://i.postimg.cc/Gpx3pbNv/IMG-7068.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 23 ──
   {
     name: "cienture LV",
     price: "2.52€",
     cat: "accessories",
-    image: "https://i.postimg.cc/Kz4LRcp7/IMG-6933.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/741818671895?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/Kz4LRcp7/IMG-6933.webp",
+    link: "https://link.bbdbuy.com/goods/1688/741818671895?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/DZYTW0cc/IMG-7069.jpg
 https://i.postimg.cc/NMPcyFxd/IMG-7070.jpg
 https://i.postimg.cc/nzwJsr1k/IMG-7071.jpg
 https://i.postimg.cc/NMPcyFxp/IMG-7072.jpg
 https://i.postimg.cc/ydrHJxTj/IMG-7073.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 24 ──
   {
     name: "pantalon nike tech ",
     price: "11.44€",
     cat: "clothes",
-    image: "https://i.postimg.cc/VkBhzwh0/IMG-6936.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/960620734096?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/VkBhzwh0/IMG-6936.webp",
+    link: "https://link.bbdbuy.com/goods/1688/960620734096?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/W1j1cDY1/IMG-7074.jpg
 https://i.postimg.cc/RZ9Zx3pW/IMG-7075.jpg
 https://i.postimg.cc/qv0vHtDt/IMG-7076.jpg
 https://i.postimg.cc/y8B8CJpg/IMG-7077.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 25 ──
   {
     name: "Birkenstock",
     price: "13.43€",
     cat: "shoes",
-    image: "https://i.postimg.cc/RC6bNK8S/IMG-6937.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/921768902282?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/RC6bNK8S/IMG-6937.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/921768902282?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/PJskbcB1/IMG-7078.jpg
 https://i.postimg.cc/Rh5z18jd/IMG-7079.jpg
 https://i.postimg.cc/Rh7xgdBf/IMG-7080.jpg
 https://i.postimg.cc/KjSy7VdQ/IMG-7081.jpg
 https://i.postimg.cc/3N5Hj6PB/IMG-7082.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 26 ──
   {
     name: "t-shirt essentials",
     price: "6.41€",
     cat: "clothes",
-    image: "https://i.postimg.cc/W4YX41wp/1794948524550.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/896993716575?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/W4YX41wp/1794948524550.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/896993716575?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/X7jPM4cr/IMG-7083.jpg
 https://i.postimg.cc/4NWSsqBy/IMG-7084.jpg
 https://i.postimg.cc/Wb5HTCX4/IMG-7085.jpg
 https://i.postimg.cc/wTqrKgcL/IMG-7086.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 27 ──
   {
     name: "t-shirt under armor",
     price: "2.72€",
     cat: "clothes",
-    image: "https://i.postimg.cc/5txXT9ww/IMG-6939.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/941014122386?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/5txXT9ww/IMG-6939.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/941014122386?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/4d11wH02/IMG-7087.webp
 https://i.postimg.cc/1X5rd5xH/IMG-7088.jpg
 https://i.postimg.cc/ydTTn3G5/IMG-7089.jpg
 https://i.postimg.cc/gjkH7k9K/IMG-7090.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 28 ──
   {
     name: "veste Ralph Lauren",
     price: "15.27€",
     cat: "clothes",
-    image: "https://i.postimg.cc/QMXFwNpQ/IMG-6940.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/887743970814?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/QMXFwNpQ/IMG-6940.webp",
+    link: "https://link.bbdbuy.com/goods/1688/887743970814?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/tRS3TbGg/IMG-7091.jpg
 https://i.postimg.cc/h4yLjnRm/IMG-7092.jpg
 https://i.postimg.cc/qBbsRrHt/IMG-7093.jpg
 https://i.postimg.cc/Y2n697Bm/IMG-7094.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 29 ──
   {
     name: "pull 1977",
     price: "19.39€",
     cat: "clothes",
-    image: "https://i.postimg.cc/prJjp0M8/IMG-6942.webp",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7781980815?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/prJjp0M8/IMG-6942.webp",
+    link: "https://link.bbdbuy.com/goods/WEIDIAN/7781980815?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/SxWYWF39/IMG-7095.webp
 https://i.postimg.cc/t4hnhQw5/IMG-7096.jpg
 https://i.postimg.cc/FHjkj58x/IMG-7097.jpg
 https://i.postimg.cc/YC1L1KZR/IMG-7098.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 30 ──
   {
     name: "coque rimowa",
     price: "8.85€",
     cat: "accessories",
-    image: "https://i.postimg.cc/3xRGxCSw/IMG-6943.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/904529443984?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/3xRGxCSw/IMG-6943.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/904529443984?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/zBMGs04b/IMG-7099.jpg
 https://i.postimg.cc/qq3v42dJ/IMG-7100.jpg
 https://i.postimg.cc/Wzk1T0P1/IMG-7101.jpg
 https://i.postimg.cc/2yZSrnf5/IMG-7102.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
   // ── Article 31 ──
   {
     name: "pull nike tech",
     price: "13.74€",
     cat: "clothes",
-    image: "https://i.postimg.cc/858fw819/Photoroom-20261117-215708.jpg",                    // colle le lien de l'image ici
-    link: "https://link.bbdbuy.com/goods/1688/913871043719?inviteCode=matizJ",                     // colle le lien du produit ici
+    image: "https://i.postimg.cc/858fw819/Photoroom-20261117-215708.jpg",
+    link: "https://link.bbdbuy.com/goods/1688/913871043719?inviteCode=matizJ",
     note: "",
     qc: `https://i.postimg.cc/qBPcfTfg/IMG-7103.jpg
 https://i.postimg.cc/kM0Nrmrb/IMG-7104.jpg
 https://i.postimg.cc/7PF1vkvz/IMG-7105.jpg
 https://i.postimg.cc/nVyK8J8B/IMG-7106.jpg
-`                       // colle ici TOUS les liens QC d'un coup (entre les ` `)
+`
   },
 ];
 
@@ -642,11 +706,14 @@ const qcPhotos = p => {
   return raw.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
 };
 const catIcon = id => (CATEGORIES.find(c => c.id === id) || {}).icon || "🏷";
+const stepImages = s => {
+  const raw = Array.isArray(s.images) ? s.images.join("\n") : (typeof s.images === "string" ? s.images : "");
+  return raw.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
+};
 
 // En-tête
 $("siteTitle").textContent = SITE.title;
 document.title = "MatizJ Spreadsheet";
-$("htb").href = SITE.howToBuyUrl;
 
 // Catégories
 $("cats").innerHTML = CATEGORIES.map(c =>
@@ -701,7 +768,27 @@ $("productGrid").addEventListener("click", e => {
 });
 $("qcClose").addEventListener("click", closeQC);
 $("qcModal").addEventListener("click", e => { if (e.target.id === "qcModal") closeQC(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeQC(); });
+
+// Guide "Comment acheter"
+function renderHTB() {
+  $("htbBody").innerHTML = HOW_TO_BUY_STEPS.map((s, i) => `
+    <div class="htb-step">
+      <div class="htb-num">${i + 1}</div>
+      <div>
+        <h3>${esc(s.title)}</h3>
+        <p>${s.text}</p>
+        ${stepImages(s).map(u => `<img src="${esc(u)}" alt="${esc(s.title)}" loading="lazy">`).join("")}
+        ${s.tip ? `<div class="htb-tip">💡 ${esc(s.tip)}</div>` : ""}
+      </div>
+    </div>`).join("");
+}
+const openHTB = () => { $("htbModal").hidden = false; };
+const closeHTB = () => { $("htbModal").hidden = true; };
+$("htb").addEventListener("click", openHTB);
+$("htbClose").addEventListener("click", closeHTB);
+$("htbModal").addEventListener("click", e => { if (e.target.id === "htbModal") closeHTB(); });
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeQC(); closeHTB(); } });
 
 $("cats").addEventListener("click", e => {
   const b = e.target.closest(".cat-pill"); if (!b) return;
@@ -716,6 +803,7 @@ let t; $("searchInput").addEventListener("input", e => {
   clearTimeout(t); t = setTimeout(() => { query = e.target.value; render(); }, 150);
 });
 
+renderHTB();
 render();
 </script>
 </body>
