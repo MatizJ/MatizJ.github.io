@@ -5,67 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MatizJ Spreadsheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-
-<!-- ═══════════════════════════════════════════════════════════════
-     ✏️  TOUT CE QUE TU PEUX MODIFIER EST DANS LE BLOC <script> CI-DESSOUS
-     (tout en haut : SITE, CATEGORIES, PRODUCTS, HOW_TO_BUY_STEPS)
-     ═══════════════════════════════════════════════════════════════ -->
-
 <style>
-:root{
-  --bg:#121212; --surface:#1e1e1e; --surface2:#2a2a2a; --border:#333;
-  --fg:#f0f0f0; --fg2:#aaa; --accent:#cc1111; --accent-hover:#ff2222; --nav-bg:#0d0d0d;
-  color-scheme:dark;
-}
+:root{--bg:#121212;--surface:#1e1e1e;--surface2:#2a2a2a;--border:#333;--fg:#f0f0f0;--fg2:#aaa;--accent:#cc1111;--nav-bg:#0d0d0d;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 
-/* NAV */
 .nav{background:var(--nav-bg);border-bottom:3px solid var(--accent);display:flex;align-items:center;justify-content:center;padding:16px max(16px,env(safe-area-inset-left,0px));position:relative}
 .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 .logo .j{color:var(--accent)}
-.hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
 .hamburger span{display:block;width:24px;height:2px;background:var(--fg)}
 .menu{position:absolute;right:12px;top:100%;margin-top:6px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;z-index:60;min-width:200px}
 .menu[hidden]{display:none}
 .menu a{display:block;padding:11px 14px;border-radius:8px;font-weight:600;font-size:.9rem}
 .menu a:hover{background:var(--surface2);color:var(--accent)}
 
-/* HERO */
-.hero{background:#0d0d0d;padding:36px max(16px,env(safe-area-inset-left,0px)) 28px;text-align:center;border-bottom:1px solid var(--border)}
+.hero{background:#0d0d0d;padding:30px max(16px,env(safe-area-inset-left,0px)) 28px;text-align:center;border-bottom:1px solid var(--border)}
+.inspo{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2);margin-bottom:10px}
+.inspo a{color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .hero h1{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:800;color:var(--accent);line-height:1.2;text-wrap:balance}
 
-/* HOW TO BUY tab */
-.htb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;writing-mode:vertical-rl;padding:14px 8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:6px 0 0 6px;z-index:50;border:none;cursor:pointer;font-family:inherit}
+.htb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;writing-mode:vertical-rl;padding:14px 8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:6px 0 0 6px;z-index:50;border:none;cursor:pointer}
 
-/* FILTRES */
 .filter-box{background:var(--surface2);border-radius:16px;margin:20px max(16px,env(safe-area-inset-left,0px));padding:16px}
 .search-input{width:100%;background:#1a1a1a;border:1px solid var(--border);color:var(--fg);padding:12px 16px;border-radius:10px;font-size:.95rem;font-family:inherit;outline:none;margin-bottom:14px}
 .search-input::placeholder{color:var(--fg2)}
 .search-input:focus{border-color:var(--accent)}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.cat-pill{background:var(--surface);border:1.5px solid var(--border);color:var(--fg);padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s}
+.cat-pill{background:var(--surface);border:1.5px solid var(--border);color:var(--fg);padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s}
 .cat-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .cat-pill:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 .sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sort-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--fg2);text-transform:uppercase}
-.sort-pill{background:transparent;border:1.5px solid var(--border);color:var(--fg2);padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.sort-pill{background:transparent;border:1.5px solid var(--border);color:var(--fg2);padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
 .sort-pill.active{border-color:var(--accent);color:var(--accent)}
 .sort-pill:hover:not(.active){border-color:var(--fg2);color:var(--fg)}
 
-/* GRILLE */
 .grid-wrap{padding:0 max(16px,env(safe-area-inset-left,0px)) 40px;max-width:1100px;margin:0 auto}
 .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 @media(min-width:700px){.product-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.product-grid{grid-template-columns:repeat(4,1fr)}}
-
-/* CARTE (clic = ouvre le lien du produit) */
 .card{display:flex;flex-direction:column;background:var(--surface);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(204,17,17,.18)}
 .card-link{display:block;flex:1}
-.card-img{position:relative;aspect-ratio:1;background:#fff;overflow:hidden}
+.card-img{aspect-ratio:1;background:#fff;overflow:hidden}
 .card-img img{width:100%;height:100%;object-fit:contain;display:block}
 .card-body{padding:12px 12px 14px}
 .card-name{font-size:.9rem;font-weight:700;line-height:1.3;margin-bottom:8px}
@@ -73,9 +58,9 @@ a{color:inherit;text-decoration:none}
 .card-cat{font-size:.75rem;color:var(--fg2);margin-bottom:8px}
 .card-note{font-size:.78rem;font-style:italic;color:var(--fg2);border-left:3px solid var(--border);padding-left:8px}
 .empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:40px 0;font-size:.9rem}
-/* BOUTON QC */
-.qc-btn{margin:0 12px 14px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:inherit;font-size:.82rem;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:all .15s}
+.qc-btn{margin:0 12px 14px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:all .15s}
 .qc-btn:hover{background:var(--accent);color:#fff}
+
 .qc-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .qc-modal[hidden]{display:none}
 .qc-box{background:var(--surface);width:100%;max-width:700px;max-height:90vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
@@ -85,10 +70,10 @@ a{color:inherit;text-decoration:none}
 .qc-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff;display:block}
 .qc-empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:30px 0;font-size:.9rem}
 
-/* GUIDE "HOW TO BUY" (même modale, contenu texte) */
 .htb-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:18px}
 .htb-step{background:var(--surface2);border-radius:14px;padding:16px;display:flex;gap:14px}
-.htb-num{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.htb-step>div:last-child{min-width:0}
+.htb-num{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .htb-step h3{font-size:.95rem;margin-bottom:6px}
 .htb-step p{font-size:.85rem;line-height:1.5;color:var(--fg2)}
 .htb-step p a{color:var(--accent);font-weight:700;text-decoration:underline}
@@ -100,30 +85,30 @@ a{color:inherit;text-decoration:none}
 
 <nav class="nav">
   <a href="#" class="logo">Matiz<span class="j">J</span></a>
+  <button class="hamburger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="menu" id="menu" hidden></div>
 </nav>
 
 <section class="hero">
+  <p class="inspo">Inspiration : <a id="inspoLink" target="_blank" rel="noopener"></a></p>
   <h1 id="siteTitle"></h1>
 </section>
 
 <button class="htb-tab" id="htb" type="button">COMMENT ACHETER</button>
 
 <div class="filter-box">
-  <input class="search-input" type="text" id="searchInput" placeholder="Recherche MatizJ par article, marque, catégorie... (ex. Nike, Chaussures)">
+  <input class="search-input" type="text" id="searchInput" placeholder="Recherche par article ou catégorie (ex. Nike, Chaussures)">
   <div class="cats" id="cats"></div>
   <div class="sort-row">
     <button class="sort-pill active" data-sort="default">Tendance</button>
-    <button class="sort-pill" data-sort="price-desc">Prix ↑</button>
-    <button class="sort-pill" data-sort="price-asc">Prix ↓</button>
+    <button class="sort-pill" data-sort="price-asc">Prix ↑</button>
+    <button class="sort-pill" data-sort="price-desc">Prix ↓</button>
     <button class="sort-pill" data-sort="az">A → Z</button>
   </div>
 </div>
 
-<div class="grid-wrap">
-  <div class="product-grid" id="productGrid"></div>
-</div>
+<div class="grid-wrap"><div class="product-grid" id="productGrid"></div></div>
 
-<!-- Modale QC -->
 <div class="qc-modal" id="qcModal" hidden>
   <div class="qc-box">
     <div class="qc-head"><span id="qcTitle"></span><button class="qc-close" id="qcClose" aria-label="Fermer">✕</button></div>
@@ -131,7 +116,6 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<!-- Modale "Comment acheter" -->
 <div class="qc-modal" id="htbModal" hidden>
   <div class="qc-box">
     <div class="qc-head"><span>Comment commander</span><button class="qc-close" id="htbClose" aria-label="Fermer">✕</button></div>
@@ -140,553 +124,124 @@ a{color:inherit;text-decoration:none}
 </div>
 
 <script>
-/* ════════════════════════════════════════════════════════════════
-   1) RÉGLAGES DU SITE  — modifie les textes ici
-   ════════════════════════════════════════════════════════════════ */
+/* ═══════════ 1) RÉGLAGES — modifie ici ═══════════ */
 const SITE = {
   title: "MatizJ Spreadsheet — Les meilleures reps & base QC",
-  currency: "€",            // "€", "$", etc.
-  currencyBefore: false,    // false → "14 €"   |   true → "$14"
-  bbdBuyInviteUrl: "https://example.com", // lien d'invitation BBDBuy (étape 1 du guide)
-
-  // Liens du menu (les 3 barres en haut à droite) — ajoute / supprime des lignes
-  links: [
+  currency: "€",
+  currencyBefore: false,
+  inviteCode: "matizJ",                       // ajouté à tous les liens produits
+  bbdBuyInviteUrl: "https://www.bbdbuy.com/register?inviteCode=matizJ",     // ← COLLE ICI TON LIEN D'INSCRIPTION BBDBuy (étape 1 du guide)
+  inspiration: { text: "BBDSPREAD", url: "https://bbdspread.com/" },
+  links: [                                    // menu des 3 barres
     { text: "📚 TUTO commander", url: "https://example.com" },
     { text: "🙋 AIDE",           url: "https://example.com" }
   ]
 };
 
-/* ════════════════════════════════════════════════════════════════
-   2) CATÉGORIES  — "id" = ce que tu écris dans "cat" des produits
-   ════════════════════════════════════════════════════════════════ */
 const CATEGORIES = [
-  { id: "all",         label: "Tous les produits", icon: "" },
-  { id: "shoes",       label: "Chaussures",        icon: "👟" },
-  { id: "clothes",     label: "Vêtements",         icon: "👕" },
-  { id: "accessories", label: "Accessoires",       icon: "⌚️" },
-  { id: "jacket",      label: "Vestes",            icon: "🧥" }
+  { id: "all", label: "Tous les produits", icon: "" },
+  { id: "shoes", label: "Chaussures", icon: "👟" },
+  { id: "clothes", label: "Vêtements", icon: "👕" },
+  { id: "accessories", label: "Accessoires", icon: "⌚️" },
+  { id: "jacket", label: "Vestes", icon: "🧥" }
 ];
 
-/* ════════════════════════════════════════════════════════════════
-   3) GUIDE "COMMENT ACHETER"  — ce qui s'affiche quand on clique
-   sur le bouton rouge sur le côté. Modifie le texte ou l'image
-   (image: lien direct vers une capture d'écran, ou laisse vide).
-   ════════════════════════════════════════════════════════════════ */
+/* ═══════════ 2) GUIDE "COMMENT ACHETER" ═══════════
+   images : liens complets OU "id/fichier.png" (préfixe postimg ajouté), un par ligne */
 const HOW_TO_BUY_STEPS = [
   {
     title: "Inscris-toi sur BBDBuy",
     text: `Crée un compte avec notre <a href="${SITE.bbdBuyInviteUrl}" target="_blank" rel="noopener">lien d'invitation officiel</a> pour profiter de 200$ de coupons de bienvenue. Vérifie ton email et c'est prêt à acheter.`,
     tip: "Réservé aux nouveaux comptes — les coupons sont crédités automatiquement au premier dépôt. Garde-les pour la livraison ou les grosses commandes.",
-    // colle ici un ou plusieurs liens d'image (postimg etc.), un par ligne, entre les ` `
-    images: `
-`
+    images: ``
   },
   {
     title: "Trouve un produit & ouvre-le sur BBDBuy",
     text: `Parcours le catalogue MatizJ, clique sur l'image ou le nom d'un article pour l'ouvrir sur BBDBuy. Choisis la taille, la quantité, ajoute une remarque si besoin, puis clique sur <b>Add To Cart</b>.`,
     tip: "Vérifie le code Yupoo, le tableau des tailles et le stock avant d'ajouter. La case remarque est ta ligne directe avec le vendeur.",
-    images: `https://i.postimg.cc/W1mBpjdM/IMG-7628.png
-`
+    images: `W1mBpjdM/IMG-7628.png`
   },
   {
     title: "Vérifie ton panier, confirme & paye",
     text: `Ouvre ton panier, clique sur <b>Check-Out</b>, applique tes coupons BBDBuy sur la page de confirmation, puis <b>Submit</b>. Paye avec ton solde, PayPal ou Western Union pour valider la commande.`,
     tip: "Recharge ton solde en premier — c'est le paiement le plus rapide et ça évite les frais de traitement par commande.",
-    // cette étape couvre 3 écrans (panier → confirmation → moyens de paiement) : colle les 3 liens d'un coup
-    images: `https://i.postimg.cc/sfkfvj21/IMG-7629.png
-https://i.postimg.cc/dtGsCb7J/IMG-7630.png
-https://i.postimg.cc/BnhdPpCJ/IMG-7634.png
-https://i.postimg.cc/fLdFFNQH/IMG-7631.png
-
-`
+    images: `sfkfvj21/IMG-7629.png
+dtGsCb7J/IMG-7630.png
+BnhdPpCJ/IMG-7634.png
+fLdFFNQH/IMG-7631.png`
   },
   {
     title: "Valide les photos QC",
     text: `Une fois l'article arrivé à l'entrepôt BBDBuy, le statut passe à <b>« QC Completed, Ready To Ship »</b>. Clique sur <b>QC</b> pour inspecter les photos — approuve, demande d'autres angles, ou demande un remboursement.`,
     tip: "Ne bâcle pas cette étape. Vérifie les coutures, les logos et les proportions. Un refus ici ne coûte que les frais vendeur.",
-    images: `https://i.postimg.cc/tg4pL7B7/IMG-7632.png
-`
+    images: `tg4pL7B7/IMG-7632.png`
   },
   {
     title: "Soumets le colis & reçois-le chez toi",
     text: `Ajoute une adresse de livraison, sélectionne les articles à envoyer, choisis les options (retrait de la boîte, sac sous vide, etc.), puis clique <b>Submit Parcel</b>. Après paiement du transport, suis ton colis directement sur BBDSpread.`,
     tip: "Regroupe plusieurs commandes dans un seul colis pour économiser sur la livraison — c'est souvent le plus gros poste de coût.",
-    images: `https://i.postimg.cc/kXsHLszH/IMG-7633.png
-`
+    images: `kXsHLszH/IMG-7633.png`
   }
 ];
 
-/* ════════════════════════════════════════════════════════════════
-   4) PRODUITS  — copie/colle un bloc { ... }, modifie, et c'est tout !
-   ────────────────────────────────────────────────────────────────
-   name  : nom affiché
-   price : prix (nombre, ex: 14 ou 12.5)
-   cat   : une catégorie de la liste du dessus (shoes, clothes,
-           accessories, jacket)
-   image : lien d'une image (https://...) OU chemin d'un fichier mis
-           sur GitHub (ex: "images/veste.jpg"). Vide = image par défaut.
-   link  : lien du produit (AliExpress, Taobao, 1688, lovegobuy...)
-   note  : petit texte (ex: la taille) — optionnel, peut être ""
-   qc    : photos QC de l'article (bouton 📸 QC)
-           colle TOUS les liens d'un coup entre les ` ` (un par ligne,
-           comme les donne postimg en "Lien direct / 1 colonne") :
-           qc: `https://i.postimg.cc/aaa/IMG-1.jpg
-                https://i.postimg.cc/bbb/IMG-2.jpg`
-           vide = bouton quand même, "bientôt disponibles"
-           qc: false = pas de bouton sur cet article
-   ════════════════════════════════════════════════════════════════ */
-const PRODUCTS = [
-  // ── Article 1 ──
-  {
-    name: "bonnet LV",
-    price: "4.89€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/qBjg6dHn/IMG-6941.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7234458934?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/TPrThTyc/IMG-6960.jpg
-https://i.postimg.cc/KzxxMCLp/IMG-6961.jpg
-https://i.postimg.cc/HxddyF5P/IMG-6962.jpg
-https://i.postimg.cc/d1wwygd4/IMG-6963.jpg
-https://i.postimg.cc/ydssZ29j/IMG-6964.jpg
-`
-  },
-  // ── Article 2 ──
-  {
-    name: "pull gris (simple)",
-    price: "11.45€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/wBQ9Kh67/IMG-6888.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/847633328328?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/44rZvKz3/IMG-6966.jpg
-https://i.postimg.cc/bYK80GQr/IMG-6967.jpg
-https://i.postimg.cc/SQwqLXWj/IMG-6968.jpg
-https://i.postimg.cc/3rP7jygR/IMG-6969.jpg
-`
-  },
-  // ── Article 3 ──
-  {
-    name: "zip gris (simple)",
-    price: "11.91€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/vmhw2bz9/IMG-6886.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/837741351136?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/0jGtJHY4/IMG-6971.jpg
-https://i.postimg.cc/v852jDJZ/IMG-6972.jpg
-https://i.postimg.cc/RCwp8qk0/IMG-6973.jpg
-https://i.postimg.cc/NGRCVL3M/IMG-6974.webp
-`
-  },
-  // ── Article 4 ──
-  {
-    name: "t-shirt simple",
-    price: "5.34€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/pT9xm3f5/IMG-6891.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/1047051690002?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/L6Ct0p85/IMG-6975.jpg
-https://i.postimg.cc/Qx4Qn3dK/IMG-6976.jpg
-https://i.postimg.cc/WbWGfv1F/IMG-6977.jpg
-https://i.postimg.cc/sD6Y0rgZ/IMG-6978.jpg
-`
-  },
-  // ── Article 5 ──
-  {
-    name: "jean galery dept",
-    price: "19.85€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/g07bb4CG/1794940572416.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/836982411657?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/FKs7tfCk/IMG-6979.jpg
-https://i.postimg.cc/bvNsXGVZ/IMG-6980.jpg
-https://i.postimg.cc/mr2txcpH/IMG-6981.jpg
-https://i.postimg.cc/HLsVGJv5/IMG-6982.jpg
-https://i.postimg.cc/FKW1h9wK/IMG-6983.jpg
-https://i.postimg.cc/mrXhTbK7/IMG-6984.jpg
-`
-  },
-  // ── Article 6 ──
-  {
-    name: "pull enssentials",
-    price: "12.98€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/KvfVyJLZ/IMG-6897.webp",
-    link: "https://link.bbdbuy.com/goods/1688/803133867151?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/q7S0mg9S/IMG-6985.jpg
-https://i.postimg.cc/JhvmTtfM/IMG-6986.jpg
-https://i.postimg.cc/mrJRdhvG/IMG-6987.jpg
-https://i.postimg.cc/Bvkshtrs/IMG-6988.jpg
-`
-  },
-  // ── Article 7 ──
-  {
-    name: "pant essentials",
-    price: "11.91€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/nhMdfZpT/IMG-6901.webp",
-    link: "https://link.bbdbuy.com/goods/1688/930794750829?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/3JRSw9yn/IMG-6989.jpg
-https://i.postimg.cc/qM5m6nnw/IMG-6990.jpg
-https://i.postimg.cc/28KHLvvw/IMG-6991.jpg
-https://i.postimg.cc/gkTMLRR4/IMG-6992.jpg
-`
-  },
-  // ── Article 8 ──
-  {
-    name: "coup-vent moncler",
-    price: "19.69€",
-    cat: "jacket",
-    image: "https://i.postimg.cc/rsQ97ZHJ/IMG-6904.webp",
-    link: "https://link.bbdbuy.com/goods/1688/768691640137?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/9XNPL2Mt/IMG-6993.webp
-https://i.postimg.cc/FFnbTvRG/IMG-6994.webp
-https://i.postimg.cc/qBZc1rRj/IMG-6995.webp
-https://i.postimg.cc/8kndZG5Z/IMG-6996.webp
-`
-  },
-  // ── Article 9 ──
-  {
-    name: "cardigan C.P Company",
-    price: "29.01€",
-    cat: "jacket",
-    image: "https://i.postimg.cc/nzxYrtb5/1794941257088.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/1067352573658?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/mDP3sppD/IMG-7002.webp
-https://i.postimg.cc/wv15p44t/IMG-7003.webp
-https://i.postimg.cc/50X5VKK6/IMG-7004.webp
-https://i.postimg.cc/Jns3LYYs/IMG-7005.webp
-`
-  },
-  // ── Article 10 ──
-  {
-    name: "logo BMW",
-    price: "12.98€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/DyRGmK1Q/1794941338075.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/803719892434?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/3R0G64WY/IMG-7006.jpg
-https://i.postimg.cc/W3qZKFts/IMG-7007.jpg
-https://i.postimg.cc/nz9m5jMF/IMG-7008.jpg
-https://i.postimg.cc/yd3R5gWV/IMG-7009.jpg
-`
-  },
-  // ── Article 11 ──
-  {
-    name: "coup-vent under Armor",
-    price: "15.57€",
-    cat: "jacket",
-    image: "https://i.postimg.cc/2jMy773B/IMG-6920.jpg",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7120607337?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/SR7nFW46/IMG-7010.jpg
-https://i.postimg.cc/J7bDkWk6/IMG-7011.jpg
-https://i.postimg.cc/v8WgVdV0/IMG-7012.jpg
-https://i.postimg.cc/pVDhFtFc/IMG-7013.jpg
-`
-  },
-  // ── Article 12 ──
-  {
-    name: "montre AD x Swatch",
-    price: "14.96€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/YCkWQzyg/IMG-6921.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/1061933312543?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/VvRkHm9X/IMG-7014.webp
-https://i.postimg.cc/Hn2kPd0y/IMG-7015.webp
-https://i.postimg.cc/MHDprq0V/IMG-7016.webp
-https://i.postimg.cc/MHDprq0y/IMG-7017.webp
-https://i.postimg.cc/0jfyHPGj/IMG-7018.webp
-`
-  },
-  // ── Article 13 ──
-  {
-    name: "Doudoune C.P Company",
-    price: "43.36€",
-    cat: "jacket",
-    image: "https://i.postimg.cc/J0Nhh98B/IMG-6574.jpg",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7563953986?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/52ZbgXcw/IMG-7019.jpg
-https://i.postimg.cc/t4Lpks0t/IMG-7020.jpg
-https://i.postimg.cc/RZj4dWr1/IMG-7021.jpg
-https://i.postimg.cc/7Zpw95v3/IMG-7022.jpg
-`
-  },
-  // ── Article 14 ──
-  {
-    name: "Doudoune Crofton",
-    price: "50.38€",
-    cat: "jacket",
-    image: "https://i.postimg.cc/mDMLd0PH/1794947937375.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/997094925830?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/rmjBBmbz/IMG-7023.jpg
-https://i.postimg.cc/xC5wwC7T/IMG-7024.jpg
-https://i.postimg.cc/bJg77JMr/IMG-7025.jpg
-https://i.postimg.cc/HxzqqxKx/IMG-7026.jpg
-`
-  },
-  // ── Article 15 ──
-  {
-    name: "pull lacoste ",
-    price: "15.11€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/nhPnnH7D/IMG-6925.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7292235515?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/FRT6P6dL/IMG-7027.jpg
-https://i.postimg.cc/kGDpLyKB/IMG-7028.jpg
-https://i.postimg.cc/5yjRDmLX/IMG-7029.jpg
-https://i.postimg.cc/HnjhFtX8/IMG-7030.jpg
-`
-  },
-  // ── Article 16 ──
-  {
-    name: "pull nike tech (sans capuche)",
-    price: "10.69€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/dtJKTZQG/IMG-6956.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/788825292220?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/GpQg2fj7/IMG-7031.jpg
-https://i.postimg.cc/Pq4Vx7M9/IMG-7032.jpg
-https://i.postimg.cc/hGrZjY0Y/IMG-7033.jpg
-https://i.postimg.cc/Bvg76zCy/IMG-7034.jpg
-`
-  },
-  // ── Article 17 ──
-  {
-    name: "casque appel",
-    price: "42.75",
-    cat: "accessories",
-    image: "https://i.postimg.cc/xCyrNYkq/IMG-6927.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7651097190?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/D0bcqp1C/IMG-7035.jpg
-https://i.postimg.cc/prnBDcK3/IMG-7036.jpg
-https://i.postimg.cc/nrQ1vSqg/IMG-7037.jpg
-https://i.postimg.cc/7hTNgtSp/IMG-7038.jpg
-`
-  },
-  // ── Article 18 ──
-  {
-    name: "veste nike tech ",
-    price: "14.50€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/VvGVXNzX/IMG-6928.webp",
-    link: "https://link.bbdbuy.com/goods/1688/932279885646?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/6pBmXwrR/IMG-7042.webp
-https://i.postimg.cc/t4DmRfkF/IMG-7043.webp
-https://i.postimg.cc/7ZXQPc9g/IMG-7044.webp
-`
-  },
-  // ── Article 19 ──
-  {
-    name: "appel watch",
-    price: "24.43€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/zfC207qk/IMG-6929.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/6782347054?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/Qdnkyr0Z/IMG-7045.jpg
-https://i.postimg.cc/nhwYPt0Z/IMG-7046.jpg
-https://i.postimg.cc/8znB0VtN/IMG-7047.jpg
-https://i.postimg.cc/kghFpdf7/IMG-7048.jpg
-`
-  },
-  // ── Article 20 ──
-  {
-    name: "prada cup",
-    price: "22.75€",
-    cat: "shoes",
-    image: "https://i.postimg.cc/VsGGGdcf/IMG-6930.webp",
-    link: "https://link.bbdbuy.com/goods/1688/972010435803?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/Hkf8MW6g/IMG-7053.jpg
-https://i.postimg.cc/8zqfvkZG/IMG-7054.jpg
-https://i.postimg.cc/4xrHc4WZ/IMG-7055.jpg
-https://i.postimg.cc/T3Z5b2tR/IMG-7056.jpg
-https://i.postimg.cc/T3Z5b2tp/IMG-7057.jpg
-https://i.postimg.cc/NjW2XGdF/IMG-7058.jpg
-https://i.postimg.cc/dVzZCQ5V/IMG-7059.jpg
-`
-  },
-  // ── Article 21 ──
-  {
-    name: "tn",
-    price: "18.32",
-    cat: "shoes",
-    image: "https://i.postimg.cc/bJYgLjCQ/IMG-6931.jpg",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7621063082?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/8CRcrRFn/IMG-6853.jpg
-https://i.postimg.cc/JhN0BNyS/IMG-6854.jpg
-https://i.postimg.cc/YS60m64s/IMG-6855.jpg
-https://i.postimg.cc/vmrT6r1k/IMG-6856.jpg
-`
-  },
-  // ── Article 22 ──
-  {
-    name: "Dior b30",
-    price: "18.32€",
-    cat: "shoes",
-    image: "https://i.postimg.cc/CKSsLgVm/IMG-6932.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7812516403?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/Lsp6RJyv/IMG-7064.jpg
-https://i.postimg.cc/HL9WLTKX/IMG-7065.jpg
-https://i.postimg.cc/XvkNvnhF/IMG-7066.jpg
-https://i.postimg.cc/HL9WLTKM/IMG-7067.jpg
-https://i.postimg.cc/Gpx3pbNv/IMG-7068.jpg
-`
-  },
-  // ── Article 23 ──
-  {
-    name: "cienture LV",
-    price: "2.52€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/Kz4LRcp7/IMG-6933.webp",
-    link: "https://link.bbdbuy.com/goods/1688/741818671895?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/DZYTW0cc/IMG-7069.jpg
-https://i.postimg.cc/NMPcyFxd/IMG-7070.jpg
-https://i.postimg.cc/nzwJsr1k/IMG-7071.jpg
-https://i.postimg.cc/NMPcyFxp/IMG-7072.jpg
-https://i.postimg.cc/ydrHJxTj/IMG-7073.jpg
-`
-  },
-  // ── Article 24 ──
-  {
-    name: "pantalon nike tech ",
-    price: "11.44€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/VkBhzwh0/IMG-6936.webp",
-    link: "https://link.bbdbuy.com/goods/1688/960620734096?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/W1j1cDY1/IMG-7074.jpg
-https://i.postimg.cc/RZ9Zx3pW/IMG-7075.jpg
-https://i.postimg.cc/qv0vHtDt/IMG-7076.jpg
-https://i.postimg.cc/y8B8CJpg/IMG-7077.jpg
-`
-  },
-  // ── Article 25 ──
-  {
-    name: "Birkenstock",
-    price: "13.43€",
-    cat: "shoes",
-    image: "https://i.postimg.cc/RC6bNK8S/IMG-6937.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/921768902282?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/PJskbcB1/IMG-7078.jpg
-https://i.postimg.cc/Rh5z18jd/IMG-7079.jpg
-https://i.postimg.cc/Rh7xgdBf/IMG-7080.jpg
-https://i.postimg.cc/KjSy7VdQ/IMG-7081.jpg
-https://i.postimg.cc/3N5Hj6PB/IMG-7082.jpg
-`
-  },
-  // ── Article 26 ──
-  {
-    name: "t-shirt essentials",
-    price: "6.41€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/W4YX41wp/1794948524550.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/896993716575?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/X7jPM4cr/IMG-7083.jpg
-https://i.postimg.cc/4NWSsqBy/IMG-7084.jpg
-https://i.postimg.cc/Wb5HTCX4/IMG-7085.jpg
-https://i.postimg.cc/wTqrKgcL/IMG-7086.jpg
-`
-  },
-  // ── Article 27 ──
-  {
-    name: "t-shirt under armor",
-    price: "2.72€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/5txXT9ww/IMG-6939.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/941014122386?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/4d11wH02/IMG-7087.webp
-https://i.postimg.cc/1X5rd5xH/IMG-7088.jpg
-https://i.postimg.cc/ydTTn3G5/IMG-7089.jpg
-https://i.postimg.cc/gjkH7k9K/IMG-7090.jpg
-`
-  },
-  // ── Article 28 ──
-  {
-    name: "veste Ralph Lauren",
-    price: "15.27€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/QMXFwNpQ/IMG-6940.webp",
-    link: "https://link.bbdbuy.com/goods/1688/887743970814?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/tRS3TbGg/IMG-7091.jpg
-https://i.postimg.cc/h4yLjnRm/IMG-7092.jpg
-https://i.postimg.cc/qBbsRrHt/IMG-7093.jpg
-https://i.postimg.cc/Y2n697Bm/IMG-7094.jpg
-`
-  },
-  // ── Article 29 ──
-  {
-    name: "pull 1977",
-    price: "19.39€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/prJjp0M8/IMG-6942.webp",
-    link: "https://link.bbdbuy.com/goods/WEIDIAN/7781980815?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/SxWYWF39/IMG-7095.webp
-https://i.postimg.cc/t4hnhQw5/IMG-7096.jpg
-https://i.postimg.cc/FHjkj58x/IMG-7097.jpg
-https://i.postimg.cc/YC1L1KZR/IMG-7098.jpg
-`
-  },
-  // ── Article 30 ──
-  {
-    name: "coque rimowa",
-    price: "8.85€",
-    cat: "accessories",
-    image: "https://i.postimg.cc/3xRGxCSw/IMG-6943.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/904529443984?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/zBMGs04b/IMG-7099.jpg
-https://i.postimg.cc/qq3v42dJ/IMG-7100.jpg
-https://i.postimg.cc/Wzk1T0P1/IMG-7101.jpg
-https://i.postimg.cc/2yZSrnf5/IMG-7102.jpg
-`
-  },
-  // ── Article 31 ──
-  {
-    name: "pull nike tech",
-    price: "13.74€",
-    cat: "clothes",
-    image: "https://i.postimg.cc/858fw819/Photoroom-20261117-215708.jpg",
-    link: "https://link.bbdbuy.com/goods/1688/913871043719?inviteCode=matizJ",
-    note: "",
-    qc: `https://i.postimg.cc/qBPcfTfg/IMG-7103.jpg
-https://i.postimg.cc/kM0Nrmrb/IMG-7104.jpg
-https://i.postimg.cc/7PF1vkvz/IMG-7105.jpg
-https://i.postimg.cc/nVyK8J8B/IMG-7106.jpg
-`
-  },
+/* ═══════════ 3) PRODUITS ═══════════
+   Une ligne = un article :
+   [ nom, prix, catégorie, image, lien, photos QC ]
+   • image : "id/fichier" postimg OU lien complet
+   • lien  : "1688/123456" ou "WEIDIAN/123456" (le lien BBDBuy + ton code est construit tout seul) OU lien complet
+   • QC    : "id/6960 id/6961.webp ..." (séparés par espaces/lignes ; IMG- et .jpg ajoutés tout seuls) OU liens complets
+           ""  = bouton "bientôt disponibles"   |   false = pas de bouton QC */
+const ROWS = [
+ ["bonnet LV",4.89,"accessories","qBjg6dHn/IMG-6941.webp","WEIDIAN/7234458934","TPrThTyc/6960 KzxxMCLp/6961 HxddyF5P/6962 d1wwygd4/6963 ydssZ29j/6964"],
+ ["pull gris (simple)",11.45,"clothes","wBQ9Kh67/IMG-6888.jpg","1688/847633328328","44rZvKz3/6966 bYK80GQr/6967 SQwqLXWj/6968 3rP7jygR/6969"],
+ ["zip gris (simple)",11.91,"clothes","vmhw2bz9/IMG-6886.jpg","1688/837741351136","0jGtJHY4/6971 v852jDJZ/6972 RCwp8qk0/6973 NGRCVL3M/6974.webp"],
+ ["t-shirt simple",5.34,"clothes","pT9xm3f5/IMG-6891.jpg","1688/1047051690002","L6Ct0p85/6975 Qx4Qn3dK/6976 WbWGfv1F/6977 sD6Y0rgZ/6978"],
+ ["jean Gallery Dept",19.85,"clothes","g07bb4CG/1794940572416.jpg","1688/836982411657","FKs7tfCk/6979 bvNsXGVZ/6980 mr2txcpH/6981 HLsVGJv5/6982 FKW1h9wK/6983 mrXhTbK7/6984"],
+ ["pull essentials",12.98,"clothes","KvfVyJLZ/IMG-6897.webp","1688/803133867151","q7S0mg9S/6985 JhvmTtfM/6986 mrJRdhvG/6987 Bvkshtrs/6988"],
+ ["pant essentials",11.91,"clothes","nhMdfZpT/IMG-6901.webp","1688/930794750829","3JRSw9yn/6989 qM5m6nnw/6990 28KHLvvw/6991 gkTMLRR4/6992"],
+ ["coupe-vent Moncler",19.69,"jacket","rsQ97ZHJ/IMG-6904.webp","1688/768691640137","9XNPL2Mt/6993.webp FFnbTvRG/6994.webp qBZc1rRj/6995.webp 8kndZG5Z/6996.webp"],
+ ["cardigan C.P Company",29.01,"jacket","nzxYrtb5/1794941257088.jpg","1688/1067352573658","mDP3sppD/7002.webp wv15p44t/7003.webp 50X5VKK6/7004.webp Jns3LYYs/7005.webp"],
+ ["logo BMW",12.98,"accessories","DyRGmK1Q/1794941338075.jpg","1688/803719892434","3R0G64WY/7006 W3qZKFts/7007 nz9m5jMF/7008 yd3R5gWV/7009"],
+ ["coupe-vent Under Armour",15.57,"jacket","2jMy773B/IMG-6920.jpg","WEIDIAN/7120607337","SR7nFW46/7010 J7bDkWk6/7011 v8WgVdV0/7012 pVDhFtFc/7013"],
+ ["montre AD x Swatch",14.96,"accessories","YCkWQzyg/IMG-6921.jpg","1688/1061933312543","VvRkHm9X/7014.webp Hn2kPd0y/7015.webp MHDprq0V/7016.webp MHDprq0y/7017.webp 0jfyHPGj/7018.webp"],
+ ["Doudoune C.P Company",43.36,"jacket","J0Nhh98B/IMG-6574.jpg","WEIDIAN/7563953986","52ZbgXcw/7019 t4Lpks0t/7020 RZj4dWr1/7021 7Zpw95v3/7022"],
+ ["Doudoune Crofton",50.38,"jacket","mDMLd0PH/1794947937375.jpg","1688/997094925830","rmjBBmbz/7023 xC5wwC7T/7024 bJg77JMr/7025 HxzqqxKx/7026"],
+ ["pull Lacoste",15.11,"clothes","nhPnnH7D/IMG-6925.webp","WEIDIAN/7292235515","FRT6P6dL/7027 kGDpLyKB/7028 5yjRDmLX/7029 HnjhFtX8/7030"],
+ ["pull Nike Tech (sans capuche)",10.69,"clothes","dtJKTZQG/IMG-6956.jpg","1688/788825292220","GpQg2fj7/7031 Pq4Vx7M9/7032 hGrZjY0Y/7033 Bvg76zCy/7034"],
+ ["casque Apple",42.75,"accessories","xCyrNYkq/IMG-6927.webp","WEIDIAN/7651097190","D0bcqp1C/7035 prnBDcK3/7036 nrQ1vSqg/7037 7hTNgtSp/7038"],
+ ["veste Nike Tech",14.5,"clothes","VvGVXNzX/IMG-6928.webp","1688/932279885646","6pBmXwrR/7042.webp t4DmRfkF/7043.webp 7ZXQPc9g/7044.webp"],
+ ["Apple Watch",24.43,"accessories","zfC207qk/IMG-6929.webp","WEIDIAN/6782347054","Qdnkyr0Z/7045 nhwYPt0Z/7046 8znB0VtN/7047 kghFpdf7/7048"],
+ ["Prada Cup",22.75,"shoes","VsGGGdcf/IMG-6930.webp","1688/972010435803","Hkf8MW6g/7053 8zqfvkZG/7054 4xrHc4WZ/7055 T3Z5b2tR/7056 T3Z5b2tp/7057 NjW2XGdF/7058 dVzZCQ5V/7059"],
+ ["TN",18.32,"shoes","bJYgLjCQ/IMG-6931.jpg","WEIDIAN/7621063082","8CRcrRFn/6853 JhN0BNyS/6854 YS60m64s/6855 vmrT6r1k/6856"],
+ ["Dior B30",18.32,"shoes","CKSsLgVm/IMG-6932.webp","WEIDIAN/7812516403","Lsp6RJyv/7064 HL9WLTKX/7065 XvkNvnhF/7066 HL9WLTKM/7067 Gpx3pbNv/7068"],
+ ["ceinture LV",2.52,"accessories","Kz4LRcp7/IMG-6933.webp","1688/741818671895","DZYTW0cc/7069 NMPcyFxd/7070 nzwJsr1k/7071 NMPcyFxp/7072 ydrHJxTj/7073"],
+ ["pantalon Nike Tech",11.44,"clothes","VkBhzwh0/IMG-6936.webp","1688/960620734096","W1j1cDY1/7074 RZ9Zx3pW/7075 qv0vHtDt/7076 y8B8CJpg/7077"],
+ ["Birkenstock",13.43,"shoes","RC6bNK8S/IMG-6937.jpg","1688/921768902282","PJskbcB1/7078 Rh5z18jd/7079 Rh7xgdBf/7080 KjSy7VdQ/7081 3N5Hj6PB/7082"],
+ ["t-shirt essentials",6.41,"clothes","W4YX41wp/1794948524550.jpg","1688/896993716575","X7jPM4cr/7083 4NWSsqBy/7084 Wb5HTCX4/7085 wTqrKgcL/7086"],
+ ["t-shirt Under Armour",2.72,"clothes","5txXT9ww/IMG-6939.jpg","1688/941014122386","4d11wH02/7087.webp 1X5rd5xH/7088 ydTTn3G5/7089 gjkH7k9K/7090"],
+ ["veste Ralph Lauren",15.27,"clothes","QMXFwNpQ/IMG-6940.webp","1688/887743970814","tRS3TbGg/7091 h4yLjnRm/7092 qBbsRrHt/7093 Y2n697Bm/7094"],
+ ["pull 1977",19.39,"clothes","prJjp0M8/IMG-6942.webp","WEIDIAN/7781980815","SxWYWF39/7095.webp t4hnhQw5/7096 FHjkj58x/7097 YC1L1KZR/7098"],
+ ["coque Rimowa",8.85,"accessories","3xRGxCSw/IMG-6943.jpg","1688/904529443984","zBMGs04b/7099 qq3v42dJ/7100 Wzk1T0P1/7101 2yZSrnf5/7102"],
+ ["pull Nike Tech",13.74,"clothes","858fw819/Photoroom-20261117-215708.jpg","1688/913871043719","qBPcfTfg/7103 kM0Nrmrb/7104 7PF1vkvz/7105 nVyK8J8B/7106"]
 ];
 
-/* ════════════════════════════════════════════════════════════════
-   ⚠️ NE PAS TOUCHER EN DESSOUS (sauf si tu sais coder)
-   ════════════════════════════════════════════════════════════════ */
+/* ═══════════ NE PAS TOUCHER EN DESSOUS ═══════════ */
+const PB = "https://i.postimg.cc/";
+const isUrl = u => /^https?:\/\//i.test(u);
+const imgUrl = u => !u ? "" : isUrl(u) ? u : PB + u;
+const qcUrl = u => {
+  if (isUrl(u)) return u;
+  let [id, f = ""] = u.split("/");
+  if (/^\d+(\.\w+)?$/.test(f)) f = "IMG-" + (f.includes(".") ? f : f + ".jpg");
+  return PB + id + "/" + f;
+};
+const linkUrl = u => !u ? "" : isUrl(u) ? u : `https://link.bbdbuy.com/goods/${u}?inviteCode=${SITE.inviteCode}`;
+const list = s => (Array.isArray(s) ? s.join("\n") : typeof s === "string" ? s : "").split(/[\s,]+/).filter(Boolean);
+
+const PRODUCTS = ROWS.map(([name, price, cat, image, link, qc]) => ({ name, price, cat, image: imgUrl(image), link: linkUrl(link), qc }));
+
 const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f2f2f2"/>' +
-  '<text x="100" y="108" font-family="sans-serif" font-size="14" fill="#999" text-anchor="middle">Pas d\'image</text></svg>');
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f2f2f2"/><text x="100" y="108" font-family="sans-serif" font-size="14" fill="#999" text-anchor="middle">Pas d\'image</text></svg>');
 
 let currentCat = "all", currentSort = "default", query = "";
 const $ = id => document.getElementById(id);
@@ -695,7 +250,7 @@ const fmtPrice = n => {
   if (n === "" || n == null) return "";
   if (typeof n === "string") {
     const t = n.trim();
-    if (/[^0-9.,\s]/.test(t)) return t;               // contient déjà un symbole (ex: "4.89€")
+    if (/[^0-9.,\s]/.test(t)) return t;
     n = parseFloat(t.replace(",", "."));
     if (isNaN(n)) return t;
   }
@@ -704,41 +259,41 @@ const fmtPrice = n => {
 };
 const priceNum = x => typeof x === "number" ? x : (parseFloat(String(x ?? "").replace(",", ".").replace(/[^0-9.]/g, "")) || 0);
 const catLabel = id => (CATEGORIES.find(c => c.id === id) || {label: id}).label;
-const hasQC = p => p.qc !== false && p.qc != null;
-const qcPhotos = p => {
-  const raw = Array.isArray(p.qc) ? p.qc.join("\n") : (typeof p.qc === "string" ? p.qc : "");
-  return raw.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
-};
 const catIcon = id => (CATEGORIES.find(c => c.id === id) || {}).icon || "🏷";
-const stepImages = s => {
-  const raw = Array.isArray(s.images) ? s.images.join("\n") : (typeof s.images === "string" ? s.images : "");
-  return raw.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
-};
+const hasQC = p => p.qc !== false && p.qc != null;
+const lock = on => document.body.classList.toggle("lock", on);
 
 // En-tête
 $("siteTitle").textContent = SITE.title;
+$("inspoLink").textContent = SITE.inspiration.text;
+$("inspoLink").href = SITE.inspiration.url;
 document.title = "MatizJ Spreadsheet";
+
+// Menu hamburger
+$("menu").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join("");
+$("burger").addEventListener("click", e => { e.stopPropagation(); $("menu").hidden = !$("menu").hidden; });
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) $("menu").hidden = true; });
 
 // Catégories
 $("cats").innerHTML = CATEGORIES.map(c =>
   `<button class="cat-pill ${c.id === "all" ? "active" : ""}" data-cat="${esc(c.id)}">${c.icon ? esc(c.icon) + " " : ""}${esc(c.label)}</button>`).join("");
 
 function getFiltered() {
-  const q = query.toLowerCase();
-  const list = PRODUCTS.filter(p =>
+  const q = query.toLowerCase().trim();
+  const res = PRODUCTS.filter(p =>
     (currentCat === "all" || p.cat === currentCat) &&
     (!q || String(p.name || "").toLowerCase().includes(q) || catLabel(p.cat).toLowerCase().includes(q)));
-  if (currentSort === "price-asc") list.sort((a, b) => priceNum(a.price) - priceNum(b.price));
-  else if (currentSort === "price-desc") list.sort((a, b) => priceNum(b.price) - priceNum(a.price));
-  else if (currentSort === "az") list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
-  return list;
+  if (currentSort === "price-asc") res.sort((a, b) => priceNum(a.price) - priceNum(b.price));
+  else if (currentSort === "price-desc") res.sort((a, b) => priceNum(b.price) - priceNum(a.price));
+  else if (currentSort === "az") res.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "fr"));
+  return res;
 }
 
 function render() {
   const grid = $("productGrid");
-  const list = getFiltered();
-  if (!list.length) { grid.innerHTML = '<p class="empty">Aucun produit trouvé.</p>'; return; }
-  grid.innerHTML = list.map(p => `
+  const res = getFiltered();
+  if (!res.length) { grid.innerHTML = '<p class="empty">Aucun produit trouvé.</p>'; return; }
+  grid.innerHTML = res.map(p => `
     <div class="card">
       <a class="card-link" ${p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener noreferrer"` : ""}>
         <div class="card-img">
@@ -756,24 +311,22 @@ function render() {
     </div>`).join("");
 }
 
-// QC (photos détaillées)
+// QC
 function openQC(i) {
   const p = PRODUCTS[i]; if (!p) return;
   $("qcTitle").textContent = p.name ? "QC — " + p.name : "QC";
-  const imgs = qcPhotos(p);
+  const imgs = list(p.qc).map(qcUrl);
   $("qcGrid").innerHTML = imgs.length
     ? imgs.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="QC ${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></a>`).join("")
     : '<p class="qc-empty">Photos QC bientôt disponibles.</p>';
-  $("qcModal").hidden = false;
+  $("qcModal").hidden = false; lock(true);
 }
-const closeQC = () => { $("qcModal").hidden = true; };
-$("productGrid").addEventListener("click", e => {
-  const b = e.target.closest(".qc-btn"); if (b) openQC(+b.dataset.i);
-});
+const closeQC = () => { $("qcModal").hidden = true; lock(!$("htbModal").hidden); };
+$("productGrid").addEventListener("click", e => { const b = e.target.closest(".qc-btn"); if (b) openQC(+b.dataset.i); });
 $("qcClose").addEventListener("click", closeQC);
 $("qcModal").addEventListener("click", e => { if (e.target.id === "qcModal") closeQC(); });
 
-// Guide "Comment acheter"
+// Guide
 function renderHTB() {
   $("htbBody").innerHTML = HOW_TO_BUY_STEPS.map((s, i) => `
     <div class="htb-step">
@@ -781,19 +334,19 @@ function renderHTB() {
       <div>
         <h3>${esc(s.title)}</h3>
         <p>${s.text}</p>
-        ${stepImages(s).map(u => `<img src="${esc(u)}" alt="${esc(s.title)}" loading="lazy">`).join("")}
+        ${list(s.images).map(imgUrl).map(u => `<img src="${esc(u)}" alt="${esc(s.title)}" loading="lazy" referrerpolicy="no-referrer">`).join("")}
         ${s.tip ? `<div class="htb-tip">💡 ${esc(s.tip)}</div>` : ""}
       </div>
     </div>`).join("");
 }
-const openHTB = () => { $("htbModal").hidden = false; };
-const closeHTB = () => { $("htbModal").hidden = true; };
+const openHTB = () => { $("htbModal").hidden = false; lock(true); };
+const closeHTB = () => { $("htbModal").hidden = true; lock(!$("qcModal").hidden); };
 $("htb").addEventListener("click", openHTB);
 $("htbClose").addEventListener("click", closeHTB);
 $("htbModal").addEventListener("click", e => { if (e.target.id === "htbModal") closeHTB(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeQC(); closeHTB(); $("menu").hidden = true; } });
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeQC(); closeHTB(); } });
-
+// Filtres
 $("cats").addEventListener("click", e => {
   const b = e.target.closest(".cat-pill"); if (!b) return;
   document.querySelectorAll(".cat-pill").forEach(x => x.classList.remove("active"));
