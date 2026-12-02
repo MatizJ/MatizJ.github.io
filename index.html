@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#121212;--surface:#1e1e1e;--surface2:#2a2a2a;--border:#333;--fg:#f0f0f0;--fg2:#aaa;--accent:#cc1111;--nav-bg:#0d0d0d;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
@@ -31,7 +32,7 @@ button{font-family:inherit}
 .htb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;writing-mode:vertical-rl;padding:14px 8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:6px 0 0 6px;z-index:50;border:none;cursor:pointer}
 
 .filter-box{background:var(--surface2);border-radius:16px;margin:20px max(16px,env(safe-area-inset-left,0px));padding:16px}
-.search-input{width:100%;background:#1a1a1a;border:1px solid var(--border);color:var(--fg);padding:12px 16px;border-radius:10px;font-size:.95rem;font-family:inherit;outline:none;margin-bottom:14px}
+.search-input{width:100%;background:#1a1a1a;border:1px solid var(--border);color:var(--fg);padding:12px 16px;border-radius:10px;font-size:16px;font-family:inherit;outline:none;margin-bottom:14px;-webkit-appearance:none;appearance:none}
 .search-input::placeholder{color:var(--fg2)}
 .search-input:focus{border-color:var(--accent)}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -43,7 +44,7 @@ button{font-family:inherit}
 .sort-pill.active{border-color:var(--accent);color:var(--accent)}
 .sort-pill:hover:not(.active){border-color:var(--fg2);color:var(--fg)}
 
-.grid-wrap{padding:0 max(16px,env(safe-area-inset-left,0px)) 40px;max-width:1100px;margin:0 auto}
+.grid-wrap{padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));max-width:1100px;margin:0 auto}
 .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 @media(min-width:700px){.product-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.product-grid{grid-template-columns:repeat(4,1fr)}}
@@ -52,6 +53,8 @@ button{font-family:inherit}
 .card-link{display:block;flex:1}
 .card-img{aspect-ratio:1;background:#fff;overflow:hidden}
 .card-img img{width:100%;height:100%;object-fit:contain;display:block}
+.qc-btn{-webkit-tap-highlight-color:transparent}
+.qc-btn{width:calc(100% - 24px)}
 .card-body{padding:12px 12px 14px}
 .card-name{font-size:.9rem;font-weight:700;line-height:1.3;margin-bottom:8px}
 .card-price{font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
@@ -63,14 +66,15 @@ button{font-family:inherit}
 
 .qc-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .qc-modal[hidden]{display:none}
-.qc-box{background:var(--surface);width:100%;max-width:700px;max-height:90vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.qc-box{background:var(--surface);width:100%;max-width:700px;max-height:90vh;max-height:90dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .qc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:800}
 .qc-close{background:var(--surface2);border:none;color:var(--fg);width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;flex-shrink:0}
-.qc-grid{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qc-grid{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qc-grid a{display:block}
 .qc-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff;display:block}
 .qc-empty{grid-column:1/-1;text-align:center;color:var(--fg2);padding:30px 0;font-size:.9rem}
 
-.htb-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.htb-body{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:18px}
 .htb-step{background:var(--surface2);border-radius:14px;padding:16px;display:flex;gap:14px}
 .htb-step>div:last-child{min-width:0}
 .htb-num{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -85,7 +89,7 @@ button{font-family:inherit}
 
 <nav class="nav">
   <a href="#" class="logo">Matiz<span class="j">J</span></a>
-  <button class="hamburger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="menu" id="menu" hidden></div>
 </nav>
 
@@ -130,7 +134,7 @@ const SITE = {
   currency: "€",
   currencyBefore: false,
   inviteCode: "matizJ",                       // ajouté à tous les liens produits
-  bbdBuyInviteUrl: "https://www.bbdbuy.com/register?inviteCode=matizJ",     // ← COLLE ICI TON LIEN D'INSCRIPTION BBDBuy (étape 1 du guide)
+  bbdBuyInviteUrl: "https://www.bbdbuy.com/register?inviteCode=matizJ", // lien d'inscription (étape 1 du guide)
   inspiration: { text: "BBDSPREAD", url: "https://bbdspread.com/" },
   links: [                                    // menu des 3 barres
     { text: "📚 TUTO commander", url: "https://example.com" },
@@ -241,7 +245,7 @@ const list = s => (Array.isArray(s) ? s.join("\n") : typeof s === "string" ? s :
 const PRODUCTS = ROWS.map(([name, price, cat, image, link, qc]) => ({ name, price, cat, image: imgUrl(image), link: linkUrl(link), qc }));
 
 const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f2f2f2"/><text x="100" y="108" font-family="sans-serif" font-size="14" fill="#999" text-anchor="middle">Pas d\'image</text></svg>');
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f2f2f2"/><text x="100" y="108" font-family="sans-serif" font-size="14" fill="#999" text-anchor="middle">Pas d\'image</text></svg>').replace(/'/g, "%27");
 
 let currentCat = "all", currentSort = "default", query = "";
 const $ = id => document.getElementById(id);
@@ -261,6 +265,7 @@ const priceNum = x => typeof x === "number" ? x : (parseFloat(String(x ?? "").re
 const catLabel = id => (CATEGORIES.find(c => c.id === id) || {label: id}).label;
 const catIcon = id => (CATEGORIES.find(c => c.id === id) || {}).icon || "🏷";
 const hasQC = p => p.qc !== false && p.qc != null;
+const norm = x => String(x ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const lock = on => document.body.classList.toggle("lock", on);
 
 // En-tête
@@ -271,18 +276,19 @@ document.title = "MatizJ Spreadsheet";
 
 // Menu hamburger
 $("menu").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join("");
-$("burger").addEventListener("click", e => { e.stopPropagation(); $("menu").hidden = !$("menu").hidden; });
-document.addEventListener("click", e => { if (!e.target.closest("#menu")) $("menu").hidden = true; });
+const setMenu = open => { $("menu").hidden = !open; $("burger").setAttribute("aria-expanded", open); };
+$("burger").addEventListener("click", e => { e.stopPropagation(); setMenu($("menu").hidden); });
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) setMenu(false); });
 
 // Catégories
 $("cats").innerHTML = CATEGORIES.map(c =>
   `<button class="cat-pill ${c.id === "all" ? "active" : ""}" data-cat="${esc(c.id)}">${c.icon ? esc(c.icon) + " " : ""}${esc(c.label)}</button>`).join("");
 
 function getFiltered() {
-  const q = query.toLowerCase().trim();
+  const q = norm(query).trim();
   const res = PRODUCTS.filter(p =>
     (currentCat === "all" || p.cat === currentCat) &&
-    (!q || String(p.name || "").toLowerCase().includes(q) || catLabel(p.cat).toLowerCase().includes(q)));
+    (!q || norm(p.name).includes(q) || norm(catLabel(p.cat)).includes(q)));
   if (currentSort === "price-asc") res.sort((a, b) => priceNum(a.price) - priceNum(b.price));
   else if (currentSort === "price-desc") res.sort((a, b) => priceNum(b.price) - priceNum(a.price));
   else if (currentSort === "az") res.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "fr"));
@@ -295,10 +301,10 @@ function render() {
   if (!res.length) { grid.innerHTML = '<p class="empty">Aucun produit trouvé.</p>'; return; }
   grid.innerHTML = res.map(p => `
     <div class="card">
-      <a class="card-link" ${p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener noreferrer"` : ""}>
+      <a class="card-link" ${p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener noreferrer"` : `role="presentation"`}>
         <div class="card-img">
           <img src="${esc(p.image || PLACEHOLDER)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"
-               onerror="this.onerror=null;this.src='${PLACEHOLDER.replace(/'/g, "\\'")}'">
+               onerror="this.onerror=null;this.src='${PLACEHOLDER}'">
         </div>
         <div class="card-body">
           ${p.name ? `<div class="card-name">${esc(p.name)}</div>` : ""}
@@ -339,12 +345,12 @@ function renderHTB() {
       </div>
     </div>`).join("");
 }
-const openHTB = () => { $("htbModal").hidden = false; lock(true); };
+const openHTB = () => { setMenu(false); $("htbModal").hidden = false; lock(true); };
 const closeHTB = () => { $("htbModal").hidden = true; lock(!$("qcModal").hidden); };
 $("htb").addEventListener("click", openHTB);
 $("htbClose").addEventListener("click", closeHTB);
 $("htbModal").addEventListener("click", e => { if (e.target.id === "htbModal") closeHTB(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { closeQC(); closeHTB(); $("menu").hidden = true; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeQC(); closeHTB(); setMenu(false); } });
 
 // Filtres
 $("cats").addEventListener("click", e => {
